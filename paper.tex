@@ -1,0 +1,109 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\Pow}{\mathcal P}
+\newcommand{\eqiso}{\mathrel{\cong}}\newcommand{\Z}{\mathbb Z}
+\hypersetup{pdftitle={The descriptive complexity of roots of measure-preserving transformations},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The descriptive complexity of roots of measure-preserving transformations\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.} For every integer $k\geq2$ the range of the $k$th-power map on the group of Lebesgue-measure automorphisms is complete analytic. This answers King's Borelness question for squares and proves the complexity conjecture in Problem 43 of the Tianyuan problem list. The reduction uses $k$ equal-measure ergodic components. A cyclic tower preserves the conjugacy type of its base and prevents a root from acting internally on a short cycle of components. A root of the disjoint union then exists exactly when the multiplicity of each conjugacy type is divisible by $k$. The range remains complete analytic in every nonempty weakly open set.
+
+\smallskip\noindent\textit{Keywords.} Ergodic theory, descriptive set theory, composition roots, conjugacy of measure-preserving transformations.
+
+\section{When two obstructions cancel}
+Two copies of any transformation $U$ have a square root. Exchange the copies, doing nothing to the base point on the way out and applying $U$ on the way back. Now replace the second copy by a different transformation $V$. If neither $U$ nor $V$ has an internal square root and both are ergodic, a square root has to exchange the two components. The exchange itself is then a conjugacy between $U$ and $V$. The problem is to turn arbitrary input transformations into such systems without losing the information about whether the inputs were conjugate.
+
+Write $G=\Aut(X,\mu)$ for the group of invertible measure-preserving transformations of a standard atomless probability space, modulo equality almost everywhere. Up to identification we may take $X=[0,1]$ with Lebesgue measure. Its weak Polish topology is characterized by
+\[
+ T_j\longrightarrow T\quad\Longleftrightarrow\quad
+       \mu(T_jE\mathbin{\triangle}TE)\longrightarrow0
+       \quad\text{for every measurable }E\subseteq X.
+\]
+For a fixed $k\geq2$, set $\Pow_k=\{R^k:R\in G\}$. These are composition powers. King showed that the generic transformation has roots of every order, and asked in Question~(Q1) whether the collection of squares is Borel \cite{king}. The conjecture printed under Problem~43 in Thornton's section of \cite{tianyuan} proposes the sharper complexity $\symbf{\Sigma}^1_1$-complete. Hill studied the related power problem for isometries of Baire space \cite{hill}.
+
+A subset of a Polish space is \emph{analytic} if it is the projection of a Borel set in a product of Polish spaces. Complete analytic means that every analytic subset of Baire space is its inverse image under a continuous map. We use the complete analyticity of conjugacy on the Polish space $\mathcal E$ of ergodic transformations, due to Foreman, Rudolph and Weiss \cite{frw}. In their reduction one can take $(T,T^{-1})$ for a continuously chosen ergodic $T$, so the hardness used below is for continuous reductions.
+
+\begin{theorem}\label{main}
+For every $k\geq2$, $\Pow_k$ is complete analytic. There is a continuous map
+$\Phi_k:\mathcal E^2\to G$ whose values have exactly $k$ ergodic components of equal measure and such that
+\[
+        (T,S)\text{ are conjugate}\quad\Longleftrightarrow\quad
+                      \Phi_k(T,S)\in\Pow_k .
+\]
+In particular $\Pow_2$ is not Borel, even though it is comeagre.
+\end{theorem}
+
+\section{Adding a cyclic factor and retaining the base}
+Use the probability space $Y=X\times\Z/k\Z$, with uniform measure on the second coordinate. For $T\in\mathcal E$ define
+\[
+ H_k(T)(x,j)=
+ \begin{cases}
+ (x,j+1), &0\leq j<k-1,\\
+ (Tx,0), &j=k-1 .
+ \end{cases}
+\]
+Its $k$th power is $(x,j)\mapsto(Tx,j)$. An $H_k(T)$-invariant set has identical sections on the first $k$ levels up to null sets and its base section is $T$-invariant. Thus $H_k(T)$ is ergodic. It depends continuously on $T$: images of sets on all levels except the last use the identity on $X$, and the last uses $T$. All identifications of standard probability spaces below are fixed independently of the inputs.
+
+\begin{lemma}\label{marker}
+For $T,S\in\mathcal E$ the towers $H_k(T),H_k(S)$ are conjugate exactly when $T,S$ are conjugate. Moreover, if $d$ has a common factor greater than one with $k$, $H_k(T)$ has no $d$th root.
+\end{lemma}
+\begin{proof}
+Let $\zeta=e^{2\pi i/k}$ and $\chi(x,j)=\zeta^j$. Thus $\chi\circ H_k(T)=\zeta\chi$. If $h$ conjugates the tower of $T$ to the tower of $S$, then $(\chi\circ h)/\chi$ is invariant under the tower of $T$. Ergodicity makes this ratio a constant, and its values belong to the group of $k$th roots of unity. Consequently $h$ carries level zero onto one entire level of the other tower modulo null sets. On these levels its restriction conjugates the two $k$th powers. Identifying the levels with $X$ gives an isomorphism between $T$ and $S$. A conjugacy of the bases conversely extends by applying it on each level.
+
+If $R^d=H_k(T)$ then $R$ commutes with $H_k(T)$. The same invariant-ratio argument gives $\chi\circ R=\zeta^a\chi$ for an integer $a$. Iterating and comparing with the value of $\chi\circ H_k(T)$ gives $da\equiv1\pmod k$. This congruence has no solution when $\gcd(d,k)>1$.
+\end{proof}
+
+For $k=2$ the function $\chi$ is a sign. A map commuting with the tower can preserve the sign or reverse it. Its square always preserves the sign, whereas the tower itself reverses it.
+
+\section{A divisibility criterion for finitely many components}
+For ergodic $T_1,\ldots,T_m$, let $D$ be the disjoint union of $H_k(T_1),\ldots,H_k(T_m)$ on components of measure $1/m$. Equal weights allow a permutation of the components to preserve measure.
+
+\begin{proposition}\label{cycles}
+The transformation $D$ has a $k$th root if and only if every conjugacy class among $T_1,\ldots,T_m$ occurs with multiplicity divisible by $k$.
+\end{proposition}
+\begin{proof}
+If $R^k=D$ then $R$ commutes with $D$. The invariant measure algebra of $D$ consists of unions of the specified components: ergodicity makes the intersection of an invariant set with each component null or conull there. An automorphism of this finite algebra permutes its atoms, so $R$ induces a permutation $\pi$ of the components. Each restriction of $R$ between consecutive components is an isomorphism of their $D$-actions. By Lemma~\ref{marker}, the corresponding bases are conjugate.
+
+Since $\pi^k$ is the identity, each cycle length $\ell$ divides $k$. On a component in that cycle the return map $R^\ell$ is an internal $(k/\ell)$th root of its $D$-action. If $\ell<k$, then $k/\ell>1$ divides $k$ and Lemma~\ref{marker} rules it out. Every cycle therefore has exactly $k$ members of a single conjugacy type. This proves the divisibility requirement.
+
+Conversely, partition the copies of each conjugacy type into groups of $k$. On one such group transport all the actions to a single model $U$ by fixed conjugacies. Cycle the copies by the identity in these coordinates on the first $k-1$ steps and by $U$ on the last step. The resulting automorphism has $k$th power $U$ on each copy. Transport it back and take the disjoint union over the groups.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $\Phi_k(T,S)$ consist of $k-1$ copies of $H_k(T)$ and one copy of $H_k(S)$. Forming this disjoint union on fixed components and identifying its space with $X$ are continuous operations in the weak topology. If $T\eqiso S$, there are $k$ copies of one type. Otherwise the two multiplicities are $k-1$ and $1$. Proposition~\ref{cycles} proves the desired equivalence. The complete-analytic lower bound now follows from \cite{frw}. For the upper bound, $\{(R,W):R^k=W\}$ is closed since multiplication in $G$ is continuous, and its projection to the second coordinate is $\Pow_k$.
+\end{proof}
+
+\section{The same complexity in an arbitrarily small open set}
+\begin{theorem}\label{local}
+For every nonempty weakly open $V\subseteq G$ the set $\Pow_k\cap V$ is complete analytic in $V$.
+\end{theorem}
+\begin{proof}
+Finite-order transformations are dense in the weak topology. Here is a direct approximation argument on the unit interval. Refine the finitely many test sets of a basic neighbourhood into a finite measurable partition. Approximate both this partition and its image under the given transformation in measure by partitions into unions of intervals of the same fine dyadic grid. Such approximations follow from approximation in measure by finite unions of dyadic intervals, resolving overlaps into a partition. For each label the two cell counts differ by a fraction of the grid tending to zero, since the original atom and its image have the same measure. Relabel the excess cells of the second partition to match the deficits. A permutation of the grid cells now matches the two approximate partitions and gives a finite-order transformation as close on the test sets as desired.
+
+Pick a finite-order $P\in V$, say $P^b=1$. Choose a $P$-invariant set $E$ of positive measure so small that every modification of $P$ inside $E$ remains in $V$. Indeed the images of a test set under the two maps differ only inside $E$. To obtain $E$, take a set of sufficiently small positive measure and its union of $b$ translates under $P$. Fix a probability-space identification of $E$ with $X$ after normalizing its measure.
+
+On $E$ place $\Phi_k(T,S)$ and retain $P$ on its complement. This gives a continuous function of $(T,S)$ with image in $V$. An ergodic automorphism on an atomless probability space is aperiodic almost everywhere: a positive-measure set of points of period dividing $b$ would have full measure by ergodicity, and the union of the first $b$ translates of a set of measure strictly between $0$ and $1/b$ would be invariant of intermediate measure. Apply this for all $b$. Thus the periodic part of our modified map is exactly $X\setminus E$ modulo null sets, and any root must preserve it because it commutes with its power.
+
+The finite-order action on $X\setminus E$ has a $k$th root. On each set of orbits of a fixed length, choose a measurable fundamental domain (for example, the least point of each finite orbit). Its measure is atomless, so split it into $k$ pieces of equal measure and identify them. Following their translates around the finite orbits identifies the action there with $k$ isomorphic copies. The cycling construction in Proposition~\ref{cycles} gives the root on these copies. Consequently the entire modified map has a root exactly when its restriction to $E$ has one. Theorem~\ref{main} gives hardness and the projection argument gives analyticity relative to $V$.
+\end{proof}
+
+The reduction in Theorem~\ref{main} produces nonergodic target transformations and uses the full automorphism group from King's question and the Tianyuan conjecture. The complexity obtained by additionally requiring the target itself to be ergodic calls for a different reduction.
+
+\paragraph{Acknowledgement.} Astra assisted with the reduction, literature searches and preparation of the manuscript.
+\begin{thebibliography}{9}
+\bibitem{tianyuan} G. Barmpalias et al., \emph{Open problems in computability theory and descriptive set theory}, Sect.~12 (R. Thornton), Problem~43, 2025, \href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972}.
+\bibitem{frw} M. Foreman, D. J. Rudolph and B. Weiss, \emph{The conjugacy problem in ergodic theory}, Ann. of Math. \textbf{173} (2011), 1529--1586, \href{https://doi.org/10.4007/annals.2011.173.3.7}{doi:10.4007/annals.2011.173.3.7}.
+\bibitem{king} J. L. F. King, \emph{The generic transformation has roots of all orders}, Colloq. Math. \textbf{84/85} (2000), 521--547, \href{https://matwbn.icm.edu.pl/ksiazki/cm/cm84/cm84219.pdf}{Question~(Q1)}.
+\bibitem{hill} A. Hill, \emph{The complexity of squares in the group of isometries of the Baire space}, \href{https://sites.math.unt.edu/~hill/Complexityofsquares.pdf}{author's manuscript}.
+\end{thebibliography}
+\end{document}
