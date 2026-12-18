@@ -1,22 +1,29 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
-\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\Aut}{\operatorname{Aut}}\newcommand{\Pow}{\mathcal P}
 \newcommand{\eqiso}{\mathrel{\cong}}\newcommand{\Z}{\mathbb Z}
 \hypersetup{pdftitle={The descriptive complexity of roots of measure-preserving transformations},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries The descriptive complexity of roots of measure-preserving transformations\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+{\fontsize{19bp}{23bp}\selectfont\bfseries The descriptive complexity\\ of roots of measure-preserving transformations\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 6 December 2026
 \end{center}
-\noindent\textbf{Abstract.} For every integer $k\geq2$ the range of the $k$th-power map on the group of Lebesgue-measure automorphisms is complete analytic. This answers King's Borelness question for squares and proves the complexity conjecture in Problem 43 of the Tianyuan problem list. The reduction uses $k$ equal-measure ergodic components. A cyclic tower preserves the conjugacy type of its base and prevents a root from acting internally on a short cycle of components. A root of the disjoint union then exists exactly when the multiplicity of each conjugacy type is divisible by $k$. The range remains complete analytic in every nonempty weakly open set.
+\noindent\textbf{Abstract.}
+For every integer $k\geq2$ the range of the $k$th-power map on the group of Lebesgue-measure automorphisms is complete analytic. This answers King's Borelness question for squares and proves the complexity conjecture in Problem 43 of the Tianyuan problem list. The reduction uses $k$ equal-measure ergodic components. A cyclic tower preserves the conjugacy type of its base and prevents a root from acting internally on a short cycle of components. A root of the disjoint union then exists exactly when the multiplicity of each conjugacy type is divisible by $k$. The range remains complete analytic in every nonempty weakly open set.
 
 \smallskip\noindent\textit{Keywords.} Ergodic theory, descriptive set theory, composition roots, conjugacy of measure-preserving transformations.
 
@@ -99,7 +106,8 @@ The finite-order action on $X\setminus E$ has a $k$th root. On each set of orbit
 
 The reduction in Theorem~\ref{main} produces nonergodic target transformations and uses the full automorphism group from King's question and the Tianyuan conjecture. The complexity obtained by additionally requiring the target itself to be ergodic calls for a different reduction.
 
-\paragraph{Acknowledgement.} Astra assisted with the reduction, literature searches and preparation of the manuscript.
+\section*{Acknowledgment}
+Astra assisted with the reduction, literature searches and preparation of the manuscript.
 \begin{thebibliography}{9}
 \bibitem{tianyuan} G. Barmpalias et al., \emph{Open problems in computability theory and descriptive set theory}, Sect.~12 (R. Thornton), Problem~43, 2025, \href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972}.
 \bibitem{frw} M. Foreman, D. J. Rudolph and B. Weiss, \emph{The conjugacy problem in ergodic theory}, Ann. of Math. \textbf{173} (2011), 1529--1586, \href{https://doi.org/10.4007/annals.2011.173.3.7}{doi:10.4007/annals.2011.173.3.7}.
