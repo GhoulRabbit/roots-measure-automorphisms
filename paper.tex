@@ -27,7 +27,7 @@ For every integer $k\geq2$ the range of the $k$th-power map on the group of Lebe
 
 \smallskip\noindent\textit{Keywords.} Ergodic theory, descriptive set theory, composition roots, conjugacy of measure-preserving transformations.
 
-\section{When two obstructions cancel}
+\section{Roots of disjoint unions of transformations}
 Two copies of any transformation $U$ have a square root. Exchange the copies, doing nothing to the base point on the way out and applying $U$ on the way back. Now replace the second copy by a different transformation $V$. If neither $U$ nor $V$ has an internal square root and both are ergodic, a square root has to exchange the two components. The exchange itself is then a conjugacy between $U$ and $V$. The problem is to turn arbitrary input transformations into such systems without losing the information about whether the inputs were conjugate.
 
 Write $G=\Aut(X,\mu)$ for the group of invertible measure-preserving transformations of a standard atomless probability space, modulo equality almost everywhere. Up to identification we may take $X=[0,1]$ with Lebesgue measure. Its weak Polish topology is characterized by
@@ -50,7 +50,7 @@ $\Phi_k:\mathcal E^2\to G$ whose values have exactly $k$ ergodic components of e
 In particular $\Pow_2$ is not Borel, even though it is comeagre.
 \end{theorem}
 
-\section{Adding a cyclic factor and retaining the base}
+\section{Cyclic extensions and recovery of the base}
 Use the probability space $Y=X\times\Z/k\Z$, with uniform measure on the second coordinate. For $T\in\mathcal E$ define
 \[
  H_k(T)(x,j)=
@@ -90,7 +90,7 @@ Conversely, partition the copies of each conjugacy type into groups of $k$. On o
 Let $\Phi_k(T,S)$ consist of $k-1$ copies of $H_k(T)$ and one copy of $H_k(S)$. Forming this disjoint union on fixed components and identifying its space with $X$ are continuous operations in the weak topology. If $T\eqiso S$, there are $k$ copies of one type. Otherwise the two multiplicities are $k-1$ and $1$. Proposition~\ref{cycles} proves the desired equivalence. The complete-analytic lower bound now follows from \cite{frw}. For the upper bound, $\{(R,W):R^k=W\}$ is closed since multiplication in $G$ is continuous, and its projection to the second coordinate is $\Pow_k$.
 \end{proof}
 
-\section{The same complexity in an arbitrarily small open set}
+\section{Local analytic completeness}
 \begin{theorem}\label{local}
 For every nonempty weakly open $V\subseteq G$ the set $\Pow_k\cap V$ is complete analytic in $V$.
 \end{theorem}
@@ -107,7 +107,8 @@ The finite-order action on $X\setminus E$ has a $k$th root. On each set of orbit
 The reduction in Theorem~\ref{main} produces nonergodic target transformations and uses the full automorphism group from King's question and the Tianyuan conjecture. The complexity obtained by additionally requiring the target itself to be ergodic calls for a different reduction.
 
 \section*{Acknowledgment}
-Astra assisted with the reduction, literature searches and preparation of the manuscript.
+Astra, an AI assistant from OpenAI, assisted with the reduction, literature searches and preparation of the manuscript.
+
 \begin{thebibliography}{9}
 \bibitem{tianyuan} G. Barmpalias et al., \emph{Open problems in computability theory and descriptive set theory}, Sect.~12 (R. Thornton), Problem~43, 2025, \href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972}.
 \bibitem{frw} M. Foreman, D. J. Rudolph and B. Weiss, \emph{The conjugacy problem in ergodic theory}, Ann. of Math. \textbf{173} (2011), 1529--1586, \href{https://doi.org/10.4007/annals.2011.173.3.7}{doi:10.4007/annals.2011.173.3.7}.
