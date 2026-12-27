@@ -1,0 +1,23 @@
+{
+  "source": "Roots.lean",
+  "flags": [
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    "Roots.olean",
+    "Roots.lean"
+  ],
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "source_sha256": "2f2531e2e784febfc4687cc7c30526ed114dd9e38f27a6545f52559500311d9e",
+  "log_sha256": "5fd105c1059348528ca5ad98a65d2458aba725d84a6d6c6f198d4549f4aed3db",
+  "object_sha256": "16f84f9e9e05af4f04d363d138334db5fe890b00e4c8ee04190a9422819b8a49",
+  "checks": 84,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "timestamp_utc": "2026-12-27T09:00:40.265941+00:00"
+}

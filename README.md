@@ -1,27 +1,37 @@
 # The descriptive complexity of roots of measure-preserving transformations
 
-Zirun Nie · Qiuzhen College, Tsinghua University · 6 December 2026
+Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0, 27 December 2026
 
-[Paper page and citation](https://ghoulrabbit.github.io/roots-measure-automorphisms/) · [Full text (PDF)](paper.pdf) · [TeX source](paper.tex)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Paper page](https://ghoulrabbit.github.io/roots-measure-automorphisms/) · [Version 2.0](https://github.com/GhoulRabbit/roots-measure-automorphisms/tree/v2.0) · [Citation](CITATION.cff) · [SHA-256 checksums](SHA256SUMS)
 
-## Descriptive complexity of powers of measure-preserving transformations
+## Composition roots and descriptive complexity
 
-Is the set of measure-preserving transformations that admit a square root Borel? What is the descriptive complexity of kth powers in the automorphism group of the Lebesgue interval?
+Is the set of measure-preserving transformations with a square root Borel? For every k ≥ 2 the kth powers of Lebesgue-measure automorphisms form a complete analytic set in every nonempty weakly open set. This answers King’s Question (Q1) and proves the conjecture in Tianyuan Problem 43.
 
-The set is complete analytic and hence non-Borel for every k ≥ 2. This answers Jonathan King’s Question (Q1) and proves the conjecture in Riley Thornton’s Problem 43 at the Tianyuan workshop. The target is the full group of Lebesgue-measure automorphisms with the weak topology.
+For a finite nonempty union of equal-measure towers of height k over ergodic bases, a kth root exists precisely when each conjugacy class of bases occurs a multiple of k times. The local construction matches finitely many test events and adds n background columns made of repeated copies of the prescribed transformation. The perturbation of each test is bounded by k/(k+n).
 
-[Barmpalias et al., Tianyuan Problem 43 (Riley Thornton)](https://arxiv.org/pdf/2507.03972#page=13) · [Jonathan King, Question (Q1)](https://matwbn.icm.edu.pl/ksiazki/cm/cm84/cm84219.pdf#page=17) · [Foreman, Rudolph and Weiss on the complete analyticity of conjugacy](https://annals.math.princeton.edu/2011/173-3/p07)
+[King, Question (Q1)](https://www.jonathanking.org/PDF/roots.pdf#page=12) · [Tianyuan, Problem 43 (Riley Thornton)](https://arxiv.org/pdf/2507.03972#page=13) · [Foreman, Rudolph and Weiss, page 1539](https://annals.math.princeton.edu/wp-content/uploads/annals-v173-n3-p07-p.pdf#page=11)
 
-## 保测变换群中各次幂集合的描述复杂度
+## Lean verification
 
-有保测平方根的勒贝格测度自同构构成 Borel 集吗？单位区间保测变换群中 k 次幂集合的描述集合论复杂度是什么？
+Lean verifies Theorems 1 and 4, Lemma 2 and Proposition 3 in the probability-algebra model. The tree theorem of Foreman, Rudolph and Weiss is an explicit input. King’s generic-roots theorem enters only the comeagreness assertion. Section 5 proves the identification with point transformations modulo null sets on paper. The Lean transfer theorems take a topological group isomorphism as a parameter.
 
-每个 k≥2 的答案都是完备解析集，因而不是 Borel 集，在每个非空弱拓扑开集内也一样。归约将两个遍历变换是否共轭编码到恰有 k 个等权遍历分支的变换。这解决 King 的 Q1 和 2025 年天元问题集第 43 题列出的复杂度猜想。
+[Statements and reproduction](lean/README.md) · [Source](lean/Roots.lean) · [Compiler log](lean/Roots.log) · [Verification record](lean/verified.json) · [Verification script](lean/verify.py)
 
-**Subject areas** · Descriptive set theory · Ergodic theory · Square roots · Complete analytic sets · Lebesgue-measure automorphisms
+The saved record covers one source module compiled with Lean and mathlib 4.19.0. All 84 dependency checks use only propext, Classical.choice and Quot.sound. The full reproduction instructions and the external hypotheses are in the statement guide.
 
-**Citation** · Zirun Nie, *The descriptive complexity of roots of measure-preserving transformations*, preprint, 2026. [Paper page](https://ghoulrabbit.github.io/roots-measure-automorphisms/) · [Citation file](CITATION.cff).
+## 保测变换的复合根
+
+有保测平方根的自同构构成 Borel 集吗？对每个 k≥2，勒贝格空间保测自同构群的 k 次幂集合在任意非空弱开集内都是完备解析集，因而非 Borel。 这回答了 King 的问题（Q1），并证明了天元问题集第 43 题中的猜想。第二版附概率代数模型的 Lean 证明。第五节在正文中证明与点变换模型的对应。
+
+## Versions and citation
+
+Zirun Nie. *The descriptive complexity of roots of measure-preserving transformations*. Preprint, version 2.0, 27 December 2026. https://github.com/GhoulRabbit/roots-measure-automorphisms/tree/v2.0
+
+[Original publication](https://github.com/GhoulRabbit/roots-measure-automorphisms/tree/ab54970aa861aee371817c679f18eaefcd1dc1ab) · 6 December 2026 · [Version 1.0](https://github.com/GhoulRabbit/roots-measure-automorphisms/tree/v1.0) · [Last pre-revision snapshot](https://github.com/GhoulRabbit/roots-measure-automorphisms/tree/795813733adea04d07dd0863ff29bbcf3dbaef91)
+
+The v1.0 tag was added with the second release to identify the original publication commit. The dates refer to the manuscripts.
 
 ## Acknowledgment
 
-I thank Astra, an AI assistant from OpenAI, for assistance with the reduction, literature searches and preparation of the manuscript.
+I made verification of the main theorems in Lean a priority for this series. I thank Astra, an AI assistant from OpenAI, for developing the reductions, checking the references, writing the formal proofs and preparing the manuscript.
