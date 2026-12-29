@@ -529,7 +529,7 @@ def restriction (h : e (cell X i) = cell X j) : G X where
   measure x := by
     change mass (e (put i x) j) = mass x
     have hc : (Fintype.card I : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
-    apply (div_left_inj' hc).mp
+    apply (div_left_inj₀ hc).mp
     rw [← cell_mass j,← cell_mass i,slice_eq h,e.mass_apply]
 
 theorem put_restriction (h : e (cell X i) = cell X j) (x : X) :
@@ -617,7 +617,7 @@ theorem tower_initial (T : G X) (a : ZMod k → X) {m : ℕ} (hm : m < k) :
       have hi := congrArg ZMod.val h
       rw [ZMod.val_natCast_of_lt hm,ZMod.val_zero] at hi
       omega
-    rw [pow_succ',mul_apply,Nat.cast_succ,tower_step,if_neg hn,ih (by omega)]
+    rw [pow_succ',mul_apply,Nat.cast_succ,tower_step,ite_eq_right hn,ih (by omega)]
 
 theorem tower_return (T : G X) (a : ZMod k → X) :
     (tower k T ^ k) a 0 = T (a 0) := by
@@ -625,7 +625,7 @@ theorem tower_return (T : G X) (a : ZMod k → X) :
   have he : ((k-1:ℕ):ZMod k) + 1 = 0 := by
     rw [← Nat.cast_succ,show (k-1).succ = k from hk,ZMod.natCast_self]
   have hp : tower k T ^ k = tower k T * tower k T ^ (k-1) := by rw [← pow_succ',hk]
-  rw [hp,mul_apply,← he,tower_step,if_pos he,tower_initial _ _ (by omega)]
+  rw [hp,mul_apply,← he,tower_step,ite_eq_left he,tower_initial _ _ (by omega)]
   rw [he]
 
 theorem tower_power (T : G X) (k : ℕ) [NeZero k] :
@@ -716,7 +716,7 @@ theorem tower_root_coprime (hT : Ergodic T) {d : ℕ}
       rw [pow_succ',mul_apply,ih,ha,Nat.cast_succ,add_mul,one_mul,add_comm j]
   have he := hb d
   rw [hr,tower_cell,zero_add] at he
-  exact (ZMod.isUnit_iff_coprime d k).mp (isUnit_of_mul_eq_one _ j (cell_inj X he.symm))
+  exact (ZMod.isUnit_iff_coprime d k).mp (IsUnit.of_mul_eq_one j (cell_inj X he.symm))
 
 theorem tower_no_root (hT : Ergodic T) (hk : 2 ≤ k) :
     tower k T ∉ powerSet (ZMod k → X) k := by
@@ -777,7 +777,7 @@ def combine (A : G (I → X)) (B : J → G X) : G (I ⊕ J → X) where
     rw [mass_columns,mass_columns,Fintype.sum_sum_type,Fintype.sum_sum_type]
     have hc : (Fintype.card I : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
     have hh := A.mass_apply (a ∘ inl)
-    rw [mass_columns,mass_columns,div_left_inj' hc] at hh
+    rw [mass_columns,mass_columns,div_left_inj₀ hc] at hh
     simp only [elim_inl,elim_inr,Iso.mass_apply,hh,Function.comp_apply]
 
 @[simp] theorem combine_left (A : G (I → X)) (B : J → G X) (a : I ⊕ J → X) (i : I) :
@@ -868,7 +868,7 @@ theorem code_iff (hk : 2 ≤ k) (hT : Ergodic T) (hS : Ergodic S) :
     Conjugate T S ↔ diagonal (code (k := k) T S) ∈ powerSet (ZMod k → ZMod k → X) k := by
   refine ⟨fun h => code_power hT h k,fun h => ?_⟩
   obtain ⟨j,hj,hc⟩ := exceptional_root (i := 0) (by simp [code]) hS hk h
-  rw [code,if_neg hj] at hc
+  rw [code,ite_eq_right hj] at hc
   exact ((tower_conjugacy hS k).mp hc).symm
 
 theorem diagonal_not_ergodic (U : G X) (hk : 2 ≤ k) :
@@ -923,7 +923,7 @@ theorem padded_iff (hk : 2 ≤ k) (hT : Ergodic T) (hS : Ergodic S) (W : G X) :
     cases j with
     | inl j =>
       have hn : j ≠ 0 := fun h => hj (congrArg Sum.inl h)
-      rw [Sum.elim_inl,code,if_neg hn] at hc
+      rw [Sum.elim_inl,code,ite_eq_right hn] at hc
       exact ((tower_conjugacy hS k).mp hc).symm
     | inr j =>
       obtain ⟨e,he⟩ := hc
@@ -1090,7 +1090,7 @@ theorem diagonal_continuous {f : A → I → G X} (hf : ∀ i, Continuous (fun a
   intro x y
   simp only [gap_columns,diagonal_apply]
   apply Continuous.div_const
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro i _
   exact continuous_test.mp (hf i) _ _
 
@@ -1101,8 +1101,8 @@ theorem tower_continuous (k : ℕ) [NeZero k] :
   apply diagonal_continuous
   intro i
   by_cases h : i = 0
-  · simp only [if_pos h]; exact continuous_id
-  · simp only [if_neg h]; exact continuous_const
+  · simp only [ite_eq_left h]; exact continuous_id
+  · simp only [ite_eq_right h]; exact continuous_const
 
 abbrev E (X : Type) [BooleanAlgebra X] [Prob X] := {T : G X // Ergodic T}
 abbrev Inputs (X : Type) [BooleanAlgebra X] [Prob X] := E X × E X
@@ -1113,10 +1113,10 @@ theorem code_continuous {k : ℕ} [NeZero k] (i : ZMod k) :
   unfold code
   apply (tower_continuous k).comp
   by_cases h : i = 0
-  · simp only [if_pos h]
-    exact continuous_subtype_val.comp continuous_snd
-  · simp only [if_neg h]
-    exact continuous_subtype_val.comp continuous_fst
+  · simp only [ite_eq_left h]
+    exact continuous_subtypeVal.comp continuous_snd
+  · simp only [ite_eq_right h]
+    exact continuous_subtypeVal.comp continuous_fst
 
 theorem map_continuous (k : ℕ) [NeZero k] :
     Continuous (fun a : Inputs X => diagonal (code (k := k) a.1.1 a.2.1)) :=
@@ -1145,7 +1145,7 @@ variable {X Y Z : Type} [BooleanAlgebra X] [BooleanAlgebra Y] [BooleanAlgebra Z]
   [Prob X] [Prob Y] [Prob Z]
 
 /-- The measure-algebra metric. This is only installed in local sections. -/
-def probMetric (X : Type) [BooleanAlgebra X] [Prob X] : MetricSpace X where
+@[instance_reducible] def probMetric (X : Type) [BooleanAlgebra X] [Prob X] : MetricSpace X where
   dist := gap
   dist_self := gap_self
   dist_comm := gap_symm
@@ -1395,7 +1395,7 @@ instance standard_columns [Standard X] : Standard (I → X) := by
     obtain ⟨i,hi⟩ := Function.ne_iff.mp ha
     obtain ⟨c,hc,hca⟩ := Standard.atomless (a i) hi
     refine ⟨put i c,fun h => hc (by simpa using congrFun h i),?_⟩
-    refine lt_iff_le_not_le.mpr ⟨?_,?_⟩
+    refine lt_iff_le_not_ge.mpr ⟨?_,?_⟩
     · intro j
       by_cases hj : j = i
       · subst j; rw [put_at]; exact hca.le
@@ -1831,7 +1831,7 @@ theorem coords_inducing (hd : DenseRange d) : IsInducing (coords d) := by
   · exact map_le_iff_le_comap.mp ((coords_continuous _).tendsto g)
   let L := comap (coords d) (𝓝 (coords d g))
   have hc : Tendsto (coords d) L (𝓝 (coords d g)) := tendsto_comap
-  suffices Tendsto id L (𝓝 g) from by simpa using this
+  suffices Tendsto id L (𝓝 g) from tendsto_id'.mp this
   apply weak_tendsto.mpr
   intro x
   apply Metric.tendsto_nhds.mpr
@@ -1891,13 +1891,13 @@ end
 theorem closed_paired {A I : Type} [TopologicalSpace A] (f g : I → A → ℝ)
     (hf : ∀ i, Continuous (f i)) (hg : ∀ i, Continuous (g i)) :
     IsClosed {a | ∀ i, f i a = g i a} := by
-  rw [setOf_forall]
+  rw [Set.ofPred_forall]
   exact isClosed_iInter fun i => isClosed_eq (hf i) (hg i)
 
 theorem closed_paired₂ {A I : Type} [TopologicalSpace A] (f g : I → I → A → ℝ)
     (hf : ∀ i j, Continuous (f i j)) (hg : ∀ i j, Continuous (g i j)) :
     IsClosed {a | ∀ i j, f i j a = g i j a} := by
-  rw [setOf_forall]
+  rw [Set.ofPred_forall]
   exact isClosed_iInter fun i => closed_paired (f i) (g i) (hf i) (hg i)
 
 attribute [local instance] probMetric Standard.complete Standard.separable
@@ -1979,7 +1979,7 @@ theorem universal_closed (A : Type) [TopologicalSpace A] [SecondCountableTopolog
   classical
   let B := countableBasis A
   have hb : IsTopologicalBasis B := isBasis_countableBasis A
-  haveI : Countable B := countable_coe_iff.mpr (countable_countableBasis A)
+  have : Countable B := countable_coe_iff.mpr (countable_countableBasis A)
   obtain ⟨m,hm⟩ := Countable.exists_injective_nat B
   let U (b : B) := {q : Baire × A | q.1 (m b) ≠ 0} ∩ (Prod.snd ⁻¹' b.val)
   have hu (b : B) : IsOpen (U b) :=
@@ -2058,8 +2058,8 @@ def BorelSet {A : Type} [TopologicalSpace A] (s : Set A) : Prop :=
 
 theorem BorelSet.analytic {A : Type} [TopologicalSpace A] [PolishSpace A] {s : Set A}
     (h : BorelSet s) : AnalyticSet s := by
-  letI : MeasurableSpace A := borel A
-  haveI : BorelSpace A := ⟨rfl⟩
+  let : MeasurableSpace A := borel A
+  have : BorelSpace A := ⟨rfl⟩
   exact MeasurableSet.analyticSet h
 
 theorem AnalyticHard.not_borel {A : Type} [TopologicalSpace A] {s : Set A}
@@ -2084,9 +2084,9 @@ theorem relative_range_analytic {A B : Type} [TopologicalSpace A] [TopologicalSp
     [PolishSpace A] {V : Set B} (hv : IsOpen V) {f : A → B} (hf : Continuous f) :
     AnalyticSet {x : V | x.val ∈ range f} := by
   let U := f ⁻¹' V
-  haveI : PolishSpace U := (hv.preimage hf).polishSpace
+  have : PolishSpace U := (hv.preimage hf).polishSpace
   let g : U → V := fun x => ⟨f x.val,x.property⟩
-  have hg : Continuous g := (hf.comp continuous_subtype_val).subtype_mk _
+  have hg : Continuous g := (hf.comp continuous_subtypeVal).subtype_mk _
   have he : {x : V | x.val ∈ range f} = range g := by
     ext x
     constructor
@@ -2111,7 +2111,7 @@ theorem power_analytic [Standard X] (k : ℕ) : AnalyticSet (powerSet X k) :=
 
 theorem power_complete [Standard X] (h : FRW X) {k : ℕ} (hk : 2 ≤ k) :
     CompleteAnalytic (powerSet X k) ∧ ¬ BorelSet (powerSet X k) := by
-  haveI : NeZero k := ⟨by omega⟩
+  have : NeZero k := ⟨by omega⟩
   obtain ⟨f,hf,_,he⟩ := global_reduction X hk
   have hh : AnalyticHard (powerSet X k) := AnalyticHard.reduce h hf he
   exact ⟨⟨power_analytic k,hh⟩,hh.not_borel⟩
@@ -2124,7 +2124,7 @@ theorem relative_power_complete [Standard X] (h : FRW X) {k : ℕ} (hk : 2 ≤ k
     {V : Set (G X)} (hv : IsOpen V) (hn : V.Nonempty) :
     CompleteAnalytic {x : V | x.val ∈ powerSet X k} ∧
     ¬ BorelSet {x : V | x.val ∈ powerSet X k} := by
-  haveI : NeZero k := ⟨by omega⟩
+  have : NeZero k := ⟨by omega⟩
   obtain ⟨f,hf,he⟩ := local_reduction hk hv hn
   have hh : AnalyticHard {x : V | x.val ∈ powerSet X k} :=
     AnalyticHard.reduce h hf he
@@ -2192,9 +2192,9 @@ theorem cyclesOf_card (h : ∀ x : A, minimalPeriod f x = k) (hk : 0 < k) (x : A
 theorem period_dvd_card [Finite A] (h : ∀ x : A, minimalPeriod f x = k)
     (hk : 0 < k) : k ∣ Nat.card A := by
   classical
-  letI := Fintype.ofFinite A
+  let := Fintype.ofFinite A
   let q := rangeFactorization (cyclesOf f)
-  letI := Fintype.ofFinite (range (cyclesOf f))
+  let := Fintype.ofFinite (range (cyclesOf f))
   rw [← Nat.card_congr (Equiv.sigmaFiberEquiv q),Nat.card_sigma]
   apply Finset.dvd_sum
   rintro ⟨s,⟨x,rfl⟩⟩ _
@@ -2295,7 +2295,7 @@ theorem fiber_blocks [Finite I] (q : I → A)
     rw [Nat.card_congr e]
     exact h i
   have pairs (j : range q) : Nonempty (Fin (n j) × ZMod k ≃ {x // Q x = j}) := by
-    letI := Fintype.ofFinite I
+    let := Fintype.ofFinite I
     refine ⟨Fintype.equivOfCardEq ?_⟩
     rw [Fintype.card_prod,Fintype.card_fin,ZMod.card,Nat.mul_comm]
     unfold n
@@ -2381,10 +2381,10 @@ theorem blocks_to_root (e : B × ZMod k ≃ I) (A : I → G X)
 theorem classes_sufficient (T : I → G X) (h : ∀ i, k ∣ Nat.card (sameClass T i)) :
     diagonal (fun i => tower k (T i)) ∈ powerSet (I → ZMod k → X) k := by
   obtain ⟨C,e,he⟩ := group_classes T h
-  haveI : Nonempty C := ⟨(e.symm (Classical.arbitrary I)).1⟩
-  haveI : Finite C := Finite.of_injective (fun c => e (c,0)) (fun _ _ h' =>
+  have : Nonempty C := ⟨(e.symm (Classical.arbitrary I)).1⟩
+  have : Finite C := Finite.of_injective (fun c => e (c,0)) (fun _ _ h' =>
     congrArg Prod.fst (e.injective h'))
-  letI := Fintype.ofFinite C
+  let := Fintype.ofFinite C
   apply blocks_to_root e
   intro b
   apply copies_root _ (tower k (T (e (b,0))))
@@ -2419,7 +2419,7 @@ theorem theoremOne [Standard X] (h : FRW X) (k : ℕ) (hk : 2 ≤ k) :
     (∃ f : Inputs X → G X, Continuous f ∧ (∀ p, EqualComponents (f p) k) ∧
         ∀ p, relation p ↔ f p ∈ powerSet X k) ∧
     (King X → powerSet X 2 ∈ residual (G X)) := by
-  haveI : NeZero k := ⟨by omega⟩
+  have : NeZero k := ⟨by omega⟩
   exact ⟨(power_complete h hk).1,(power_complete h hk).2,global_reduction X hk,
     fun H => (squares h H).2⟩
 
@@ -2429,7 +2429,7 @@ theorem theoremFour [Standard X] (h : FRW X) (k : ℕ) (hk : 2 ≤ k)
     CompleteAnalytic {x : V | x.val ∈ powerSet X k} ∧
     ¬ BorelSet {x : V | x.val ∈ powerSet X k} ∧
     ∃ f : Inputs X → V, Continuous f ∧ ∀ p, relation p ↔ (f p).val ∈ powerSet X k := by
-  haveI : NeZero k := ⟨by omega⟩
+  have : NeZero k := ⟨by omega⟩
   exact ⟨(relative_power_complete h hk hv hn).1,(relative_power_complete h hk hv hn).2,
     local_reduction hk hv hn⟩
 
@@ -2561,7 +2561,7 @@ theorem Ergodic.inv {T : G X} (h : Ergodic T) : Ergodic T⁻¹ := by
 def inversePair (p : E X) : Inputs X := (p,⟨p.val⁻¹,p.property.inv⟩)
 
 theorem inversePair_continuous : Continuous (inversePair (X := X)) :=
-  continuous_id.prodMk ((continuous_inv.comp continuous_subtype_val).subtype_mk _)
+  continuous_id.prodMk ((continuous_inv.comp continuous_subtypeVal).subtype_mk _)
 
 theorem FRWTrees.pairs (h : FRWTrees X) : FRW X := by
   obtain ⟨f,hf,he⟩ := h
@@ -2584,7 +2584,7 @@ theorem carry_conjugate_iff (e : Iso X Y) (g h : G X) :
 theorem FRWTrees.transport (h : FRWTrees X) (e : Iso X Y) : FRWTrees Y := by
   obtain ⟨f,hf,he⟩ := h
   refine ⟨fun t => ⟨e.carry (f t).val,carry_ergodic e (f t).property⟩,
-      ((carry_continuous e).comp (continuous_subtype_val.comp hf)).subtype_mk _,?_⟩
+      ((carry_continuous e).comp (continuous_subtypeVal.comp hf)).subtype_mk _,?_⟩
   exact fun t => (he t).trans (carry_conjugate_iff e _ _).symm
 
 /-- A single standard source model of the reference theorem suffices

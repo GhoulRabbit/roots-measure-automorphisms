@@ -2,7 +2,9 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 2.0, 27 December 2026
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Paper page](https://ghoulrabbit.github.io/roots-measure-automorphisms/) · [Version 2.0](https://github.com/GhoulRabbit/roots-measure-automorphisms/tree/v2.0) · [Citation](CITATION.cff) · [SHA-256 checksums](SHA256SUMS)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Paper page](https://ghoulrabbit.github.io/roots-measure-automorphisms/) · [Version 2.0](https://github.com/GhoulRabbit/roots-measure-automorphisms/tree/v2.0) · [Citation](CITATION.cff) · [Original checksums](https://github.com/GhoulRabbit/roots-measure-automorphisms/blob/f5314808b45209d7ee20f30f59d5cd21e78d6083/SHA256SUMS)
+
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/roots-measure-automorphisms/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/roots-measure-automorphisms/tree/f5314808b45209d7ee20f30f59d5cd21e78d6083). The manuscript remains at version 2.0. Its statements and the scope of the formalization are unchanged.
 
 ## Composition roots and descriptive complexity
 
@@ -16,9 +18,9 @@ For a finite nonempty union of equal-measure towers of height k over ergodic bas
 
 Lean verifies Theorems 1 and 4, Lemma 2 and Proposition 3 in the probability-algebra model. The tree theorem of Foreman, Rudolph and Weiss is an explicit input. King’s generic-roots theorem enters only the comeagreness assertion. Section 5 proves the identification with point transformations modulo null sets on paper. The Lean transfer theorems take a topological group isomorphism as a parameter.
 
-[Statements and reproduction](lean/README.md) · [Source](lean/Roots.lean) · [Compiler log](lean/Roots.log) · [Verification record](lean/verified.json) · [Verification script](lean/verify.py)
+[Statements and reproduction](lean/README.md) · [Source](lean/Roots.lean) · [Lean 4.37.1 verification record](lean/verification-4.37.1.json) · [Lean 4.19.0 log](https://github.com/GhoulRabbit/roots-measure-automorphisms/blob/f5314808b45209d7ee20f30f59d5cd21e78d6083/lean/Roots.log)
 
-The saved record covers one source module compiled with Lean and mathlib 4.19.0. All 84 dependency checks use only propext, Classical.choice and Quot.sound. The full reproduction instructions and the external hypotheses are in the statement guide.
+The new record covers one source module compiled with Lean and mathlib 4.37.1. All 84 dependency checks use only propext, Classical.choice and Quot.sound. The full reproduction instructions and the external hypotheses are in the statement guide.
 
 ## 保测变换的复合根
 

@@ -26,12 +26,20 @@ The separate external input `King` states [King’s generic-roots theorem](https
 
 Given a weak neighbourhood of W, fix a finite list of test events and their images under W. The isomorphism in `column_identification` makes every such event constant across the columns. The k coded columns carry the cyclic towers. Each of n further columns consists of k identical copies of W, so it has an explicit kth root. No background column is ergodic when k is at least two. A root must take the exceptional ergodic column to an ergodic column of the same mass. The background is therefore excluded. The resulting perturbation on each test is at most k/(k+n) in the symmetric-difference metric. Choosing n large makes the entire image lie in the given open set.
 
+## Lean 4.37.1
+
+The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) pin Lean 4.37.1 and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf). The [build record](verification-4.37.1.json) gives the SHA-256 of [the source](Roots.lean), the dependency revisions and all 84 axiom reports. Direct compilation with the default warning policy produced no warnings. The original Python wrapper was not rerun.
+
+All 84 axiom sets agree with the Lean 4.19.0 record.
+
 ## Reproduction
 
-Use Lean and a built mathlib checkout at version 4.19.0. The check uses one worker and does not download dependencies. From this directory, run
+With Elan and Git installed, run the following in this directory.
 
 ```sh
-python verify.py --mathlib /path/to/mathlib4 --lean /path/to/lean
+lake update
+lake exe cache get
+lake env lean -j 1 Roots.lean
 ```
 
-The command compiles a fresh copy of the source in a temporary directory and checks all 84 dependency reports against the three standard Lean axioms. The attached [compiler log](Roots.log) and [verification record](verified.json) can also be checked with `python verify.py --check-log`. This second command validates the saved hashes and recorded dependencies without running the compiler. Use `--record` on a fresh run to regenerate both files.
+The final command checks the file and prints the dependencies of the 84 named declarations. Compare them with the `axioms` entries in the record, ignoring the order within each set. The previous verification scripts, checksums and transcripts belong to the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/roots-measure-automorphisms/tree/f5314808b45209d7ee20f30f59d5cd21e78d6083/lean). The old summary records the number of queries. The [original compiler output](https://github.com/GhoulRabbit/roots-measure-automorphisms/blob/f5314808b45209d7ee20f30f59d5cd21e78d6083/lean/Roots.log) gives the individual dependencies.
